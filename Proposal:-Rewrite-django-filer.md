@@ -33,6 +33,6 @@ There will be a migration path.
 
 For the Javascript part handling the tree, I would propose [DnD Kit](https://docs.dndkit.com/api-documentation/context-provider#nesting). It is written in pure Typescript without external dependencies. File uploading through drag & drop can be done without library. This only takes a [few lines of code](https://github.com/jrief/django-formset/blob/main/client/django-formset/FileUploadWidget.ts).
 
-As a builder and JS-compiler I made good experience with [ESBuild](https://esbuild.github.io/). It can be started directly from npm and doesn't require any external builder such as Webpack, Grunt, Gulp or whatever. It can also handle SCSS.
+As a builder and JS-compiler I made good experience with [ESBuild](https://esbuild.github.io/). It can be started directly from npm and doesn't require any external builder such as Webpack, Grunt, Gulp or whatever. It can also handle SCSS. All extra client code will be written in TypeScript.
 
 I believe that I can write such a library, but I would love to hear a commitment from the community, because a new version of **django-filer** only makes sense, if it is used as a replacement. I don't want to compete against the current version.
