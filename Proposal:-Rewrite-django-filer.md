@@ -31,7 +31,7 @@ For files, use the `File` model as a starting point. Remove django-polymorphic a
 
 There will be a migration path.
 
-For the Javascript part handling the tree, I would propose [DnD Kit](https://docs.dndkit.com/api-documentation/context-provider#nesting). It is written in pure Typescript without external dependencies. File uploading through drag & drop can be done without library. This only takes a [few lines of code](https://github.com/jrief/django-formset/blob/main/client/django-formset/FileUploadWidget.ts).
+For the Javascript part handling the tree, I would propose [DnD Kit](https://docs.dndkit.com/api-documentation/context-provider#nesting). It is written in pure Typescript without external dependencies. React is required as a third party library. File uploading through drag & drop can be done without library. This only takes a [few lines of code](https://github.com/jrief/django-formset/blob/main/client/django-formset/FileUploadWidget.ts).
 
 As a builder and JS-compiler I made good experience with [ESBuild](https://esbuild.github.io/). It can be started directly from npm and doesn't require any external builder such as Webpack, Grunt, Gulp or whatever. It can also handle SCSS. All extra client code will be written in TypeScript.
 
