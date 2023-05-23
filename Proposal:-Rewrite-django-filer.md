@@ -29,9 +29,11 @@ Rewrite **django-filer** from scratch.
 Use the `Folder` model as a starting point. Use [django-tree-queries](https://github.com/matthiask/django-tree-queries) to represent the tree of folders. It uses CTEs and hence is much faster and safer than django-mptt.
 For files, use the `File` model as a starting point. Remove django-polymorphic and instead use proxy models to represent different file types. This avoids the 1:1 relation between the inheriting and the base class. Use a JSONField on each `File` object to store Meta-Data. This means that for instance, image specific meta data such as width, length, focal point, etc. are stored in JSON rather than in relational columns. It also allows to store EXIF data and other arbitrary data. By using [django-entanged](https://github.com/jrief/django-entanged) it also is possible to edit data in that JSONField.
 
-There will be a migration path.
+**There will be a migration path.**
 
 For the Javascript part handling the tree, I would propose [DnD Kit](https://docs.dndkit.com/api-documentation/context-provider#nesting). It is written in pure Typescript without external dependencies. React is required as a third party library. File uploading through drag & drop can be done without library. This only takes a [few lines of code](https://github.com/jrief/django-formset/blob/main/client/django-formset/FileUploadWidget.ts).
+
+I will also remove all the popups and views using iframes and replace them against a standard HTML [Dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog).
 
 As a builder and JS-compiler I made good experience with [ESBuild](https://esbuild.github.io/). It can be started directly from npm and doesn't require any external builder such as Webpack, Grunt, Gulp or whatever. It can also handle SCSS. All extra client code will be written in TypeScript.
 
